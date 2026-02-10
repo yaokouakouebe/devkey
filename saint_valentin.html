@@ -1,0 +1,416 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saint-Valentin 2026 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fef3f3 0%, #ffe8e8 100%);
+            position: relative;
+            transition: background 0.6s ease;
+        }
+
+        /* Cœur en arrière-plan */
+        .heart-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            opacity: 0.15;
+            z-index: 0;
+        }
+
+        .heart-background::before,
+        .heart-background::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 480px;
+            background: #ff0000;
+            border-radius: 300px 300px 0 0;
+        }
+
+        .heart-background::before {
+            left: 150px;
+            transform: rotate(-45deg);
+            transform-origin: 0 100%;
+        }
+
+        .heart-background::after {
+            left: 0;
+            transform: rotate(45deg);
+            transform-origin: 100% 100%;
+        }
+
+        /* Container principal */
+        .container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #d63447;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #6b4e71;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        /* Boutons */
+        .buttons-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .status-button {
+            padding: 1.2rem 2.5rem;
+            font-size: 1.3rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            border: 3px solid;
+            background: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+        }
+
+        .status-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .status-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-couple {
+            border-color: #d63447;
+            color: #d63447;
+        }
+
+        .btn-couple:hover {
+            background: #d63447;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(214, 52, 71, 0.3);
+        }
+
+        .btn-celibataire {
+            border-color: #ff6b9d;
+            color: #ff6b9d;
+        }
+
+        .btn-celibataire:hover {
+            background: #ff6b9d;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.3);
+        }
+
+        .btn-veuf {
+            border-color: #6b4e71;
+            color: #6b4e71;
+        }
+
+        .btn-veuf:hover {
+            background: #6b4e71;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(107, 78, 113, 0.3);
+        }
+
+        .btn-divorce {
+            border-color: #4a90e2;
+            color: #4a90e2;
+        }
+
+        .btn-divorce:hover {
+            background: #4a90e2;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(74, 144, 226, 0.3);
+        }
+
+        /* Overlay de couleur */
+        .color-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .color-overlay.active {
+            opacity: 1;
+        }
+
+        /* Message final */
+        .message-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 20;
+            background: white;
+            padding: 3rem 4rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .message-container.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .message-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .message-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .message-text {
+            font-size: 1.3rem;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .restart-button {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            background: #d63447;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .restart-button:hover {
+            background: #b82d3c;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(214, 52, 71, 0.3);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cœur en arrière-plan -->
+    <div class="heart-background"></div>
+
+    <!-- Overlay de couleur -->
+    <div class="color-overlay" id="colorOverlay"></div>
+
+    <!-- Container principal -->
+    <div class="container" id="mainContainer">
+        <h1>💕 Saint-Valentin 2026</h1>
+        <p class="subtitle">Quelle est votre situation amoureuse ?</p>
+        
+        <div class="buttons-container" id="buttonsContainer">
+            <button class="status-button btn-couple" onclick="handleClick('couple')">
+                <span>En couple</span>
+            </button>
+            <button class="status-button btn-celibataire" onclick="handleClick('celibataire')">
+                <span>Célibataire</span>
+            </button>
+            <button class="status-button btn-veuf" onclick="handleClick('veuf')">
+                <span>Veuve ou veuf</span>
+            </button>
+            <button class="status-button btn-divorce" onclick="handleClick('divorce')">
+                <span>Divorcé(e)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Message container -->
+    <div class="message-container" id="messageContainer">
+        <div class="message-icon" id="messageIcon"></div>
+        <div class="message-title" id="messageTitle"></div>
+        <div class="message-text" id="messageText"></div>
+        <button class="restart-button" onclick="restart()">Recommencer</button>
+    </div>
+
+    <script>
+        const messages = {
+            couple: {
+                icon: '❤️',
+                title: 'Amour Éternel',
+                text: 'Votre amour illumine chaque instant. Que cette Saint-Valentin soit une célébration de votre complicité et de tous les moments magiques que vous partagez ensemble.',
+                color: '#d63447'
+            },
+            celibataire: {
+                icon: '💖',
+                title: 'Amour de Soi',
+                text: 'Vous êtes complet(e) par vous-même. Cette Saint-Valentin, célébrez la personne extraordinaire que vous êtes. L\'amour commence toujours par soi.',
+                color: '#ff6b9d'
+            },
+            veuf: {
+                icon: '🕊️',
+                title: 'Amour Éternel',
+                text: 'L\'amour véritable ne meurt jamais. Les souvenirs précieux restent gravés dans votre cœur pour toujours. Que cette journée vous apporte paix et réconfort.',
+                color: '#6b4e71'
+            },
+            divorce: {
+                icon: '🌅',
+                title: 'Nouveau Départ',
+                text: 'Chaque fin est un nouveau commencement. Vous avez la force de réécrire votre histoire. Cette Saint-Valentin marque le début d\'un magnifique chapitre.',
+                color: '#4a90e2'
+            }
+        };
+
+        function handleClick(status) {
+            const overlay = document.getElementById('colorOverlay');
+            const buttonsContainer = document.getElementById('buttonsContainer');
+            const messageContainer = document.getElementById('messageContainer');
+            const messageIcon = document.getElementById('messageIcon');
+            const messageTitle = document.getElementById('messageTitle');
+            const messageText = document.getElementById('messageText');
+            const mainContainer = document.getElementById('mainContainer');
+
+            const data = messages[status];
+
+            // Cacher les boutons
+            buttonsContainer.style.opacity = '0';
+            setTimeout(() => {
+                buttonsContainer.classList.add('hidden');
+            }, 300);
+
+            // Afficher l'overlay de couleur
+            overlay.style.background = data.color;
+            overlay.classList.add('active');
+
+            // Après 2 secondes, afficher le message
+            setTimeout(() => {
+                overlay.classList.remove('active');
+                
+                setTimeout(() => {
+                    mainContainer.style.opacity = '0';
+                    setTimeout(() => {
+                        mainContainer.classList.add('hidden');
+                        
+                        messageIcon.textContent = data.icon;
+                        messageTitle.textContent = data.title;
+                        messageText.textContent = data.text;
+                        messageContainer.style.borderLeft = `5px solid ${data.color}`;
+                        
+                        messageContainer.classList.add('show');
+                    }, 300);
+                }, 600);
+            }, 2000);
+        }
+
+        function restart() {
+            const overlay = document.getElementById('colorOverlay');
+            const buttonsContainer = document.getElementById('buttonsContainer');
+            const messageContainer = document.getElementById('messageContainer');
+            const mainContainer = document.getElementById('mainContainer');
+
+            messageContainer.classList.remove('show');
+            
+            setTimeout(() => {
+                mainContainer.classList.remove('hidden');
+                mainContainer.style.opacity = '1';
+                
+                buttonsContainer.classList.remove('hidden');
+                buttonsContainer.style.opacity = '1';
+            }, 500);
+        }
+    </script>
+</body>
+</html>
